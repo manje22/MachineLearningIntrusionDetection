@@ -6,22 +6,19 @@
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.impute import SimpleImputer
 
-from src.config import NUMERICAL_FEATURES, CATEGORICAL_FEATURES
+from config import NUMERICAL_FEATURES, CATEGORICAL_FEATURES
 
 
 def build_preprocessor():
     """Create preprocessing pipeline."""
 
     num_pipeline = Pipeline(steps=[
-        ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler())
     ])
 
     cat_pipeline = Pipeline(steps=[
-        ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+        ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=False))
     ])
 
     return ColumnTransformer(
