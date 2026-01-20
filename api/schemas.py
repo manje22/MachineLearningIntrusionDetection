@@ -51,18 +51,14 @@ class IDSRequest(BaseModel):
     dst_host_srv_rerror_rate: float
     class_label: str | None = None
     
-    @model_validator(mode='after')
-    def capture_class_from_data(self):
-        """Capture 'class' field from extra data if present"""
-        if self.class_label is None and hasattr(self, '__pydantic_extra__') and self.__pydantic_extra__:
-            class_value = self.__pydantic_extra__.get('class')
-            if class_value:
-                self.class_label = class_value
-        return self
-    
-    def get_class_value(self):
-        """Get class value"""
-        return self.class_label
+    @model_validator(mode='before')
+    @classmethod
+    def handle_class_field(cls, data):
+        """Convert 'class' field to class_label if not already set"""
+        if isinstance(data, dict):
+            if 'class' in data and 'class_label' not in data:
+                data['class_label'] = data.pop('class')
+        return data
 
 
 class IDSResponse(BaseModel):

@@ -27,24 +27,29 @@ export default function ConfusionMatrixChart({ results, testData }) {
     let FN = 0; // False Negatives (predicted normal, actually anomaly)
 
     results.forEach((row) => {
-      const isAnomaly = (val) => val === 1 || val === "anomaly";
-      const predicted = isAnomaly(row.prediction);
-      const actual = isAnomaly(row.class_label);
+      // Check if predicted is anomaly
+      const predictedIsAnomaly = row.prediction === "anomaly" || row.prediction === 1 || row.prediction === 0;
+      // Check if actual is anomaly
+      const actualIsAnomaly = row.class_label === "anomaly" || row.class_label === 1 || row.class_label === 0;
 
-      console.log(`Row: prediction=${row.prediction}, actual=${row.class_label}, predicted=${predicted}, actual_anomaly=${actual}`);
-
-      if (predicted && actual) {
+      // TP: predicted anomaly, actually anomaly
+      if (predictedIsAnomaly && actualIsAnomaly) {
         TP += 1;
-      } else if (!predicted && !actual) {
+      } 
+      // TN: predicted normal, actually normal
+      else if (!predictedIsAnomaly && !actualIsAnomaly) {
         TN += 1;
-      } else if (predicted && !actual) {
+      } 
+      // FP: predicted anomaly, actually normal
+      else if (predictedIsAnomaly && !actualIsAnomaly) {
         FP += 1;
-      } else if (!predicted && actual) {
+      } 
+      // FN: predicted normal, actually anomaly
+      else if (!predictedIsAnomaly && actualIsAnomaly) {
         FN += 1;
       }
     });
 
-    console.log(`Metrics: TP=${TP}, TN=${TN}, FP=${FP}, FN=${FN}`);
     return { TP, TN, FP, FN };
   };
 

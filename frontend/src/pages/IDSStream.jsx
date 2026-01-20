@@ -17,7 +17,7 @@ export default function IDSStream() {
      Load test data once
   ---------------------------------------- */
   useEffect(() => {
-    fetch("/Test_data.json")
+    fetch("http://localhost:8000/test-data")
       .then((res) => res.json())
       .then(setData)
       .catch((err) => console.error("Failed to load dataset:", err));
@@ -82,7 +82,7 @@ export default function IDSStream() {
   };
 
   const isAttack = (p) =>
-    p === 1 || p === "anomaly";
+    p === 0 || p === "anomaly";
 
   const attackCount = results.filter((r) => isAttack(r.prediction)).length;
   const normalCount = results.length - attackCount;
@@ -161,7 +161,7 @@ export default function IDSStream() {
                 <td className="border px-2 py-1">{row.src_bytes}</td>
                 <td className="border px-2 py-1">{row.dst_bytes}</td>
                 <td className="border px-2 py-1 font-semibold">
-                  {isAttack(row.prediction) ? "ANOMALY" : "NORMAL"}
+                  {isAttack(row.prediction) ? "anomaly" : "normal"}
                 </td>
               </tr>
             ))}
