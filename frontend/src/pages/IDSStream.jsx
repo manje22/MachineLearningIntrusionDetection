@@ -6,6 +6,7 @@ export default function IDSStream() {
   const [results, setResults] = useState([]);
   const [index, setIndex] = useState(0);
   const [running, setRunning] = useState(false);
+  const [speed, setSpeed] = useState(100);
 
   const intervalRef = useRef(null);
   const indexRef = useRef(0);
@@ -66,7 +67,7 @@ export default function IDSStream() {
         console.error("Prediction error:", err);
         stopStream();
       }
-    }, 200);
+    }, speed);
   };
 
   const stopStream = () => {

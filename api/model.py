@@ -1,6 +1,3 @@
-###Load model and make predictions
-##loads model only once (not per request)
-
 import joblib
 import pandas as pd
 from pathlib import Path
@@ -66,5 +63,4 @@ class IDSModel:
         return prediction_label
 
 
-# singleton model instance
 ids_model = IDSModel()

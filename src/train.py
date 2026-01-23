@@ -1,5 +1,3 @@
-# src/train.py
-
 import pandas as pd
 import joblib
 from sklearn.model_selection import train_test_split
@@ -26,7 +24,6 @@ def main():
     X = df[FEATURE_COLUMNS]
     y = df[TARGET_COLUMN]
 
-    # Encode target labels
     label_encoder = LabelEncoder()
     y_encoded = label_encoder.fit_transform(y)
 

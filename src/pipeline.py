@@ -1,8 +1,3 @@
-##This is only q template, add correct
-#configuration AFTER expirementing
-
-# src/pipeline.py
-
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -11,8 +6,6 @@ from config import NUMERICAL_FEATURES, CATEGORICAL_FEATURES
 
 
 def build_preprocessor():
-    """Create preprocessing pipeline."""
-
     num_pipeline = Pipeline(steps=[
         ("scaler", StandardScaler())
     ])
@@ -30,7 +23,6 @@ def build_preprocessor():
 
 
 def build_pipeline(model):
-    """Create full modeling pipeline."""
     return Pipeline(steps=[
         ("preprocessing", build_preprocessor()),
         ("model", model)

@@ -1,8 +1,3 @@
-#This file will be for making predictions using the trained model
-##this is only a template
-
-# src/predict.py
-
 import pandas as pd
 import joblib
 from config import MODEL_PATH, FEATURE_COLUMNS
