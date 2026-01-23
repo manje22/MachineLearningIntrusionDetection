@@ -98,20 +98,20 @@ export default function ConfusionMatrixChart({ results, testData }) {
           </BarChart>
         </ResponsiveContainer>
       )}
-      <div className="mt-6 grid grid-cols-2 gap-4">
-        <div className="p-3 bg-green-50 rounded">
+      <div className="mt-6 flex flex-row">
+        <div className="flex-1 p-3 bg-green-50 rounded">
           <p className="text-sm text-gray-600">True Positives</p>
           <p className="text-2xl font-bold text-green-600">{metrics.TP}</p>
         </div>
-        <div className="p-3 bg-blue-50 rounded">
+        <div className="flex-1 p-3 bg-blue-50 rounded">
           <p className="text-sm text-gray-600">True Negatives</p>
           <p className="text-2xl font-bold text-blue-600">{metrics.TN}</p>
         </div>
-        <div className="p-3 bg-yellow-50 rounded">
+        <div className="flex-1 p-3 bg-yellow-50 rounded">
           <p className="text-sm text-gray-600">False Positives</p>
           <p className="text-2xl font-bold text-yellow-600">{metrics.FP}</p>
         </div>
-        <div className="p-3 bg-red-50 rounded">
+        <div className="flex-1 p-3 bg-red-50 rounded">
           <p className="text-sm text-gray-600">False Negatives</p>
           <p className="text-2xl font-bold text-red-600">{metrics.FN}</p>
         </div>

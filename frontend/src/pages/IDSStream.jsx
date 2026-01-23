@@ -10,7 +10,6 @@ export default function IDSStream() {
 
   const intervalRef = useRef(null);
   const indexRef = useRef(0);
-  const bottomRef = useRef(null);
 
   const API_URL = "http://localhost:8000/predict";
 
@@ -23,10 +22,6 @@ export default function IDSStream() {
       .then(setData)
       .catch((err) => console.error("Failed to load dataset:", err));
   }, []);
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [results]);
 
   const startStream = () => {
     if (running || data.length === 0) return;
@@ -166,7 +161,6 @@ export default function IDSStream() {
                 </td>
               </tr>
             ))}
-            <tr ref={bottomRef} />
           </tbody>
         </table>
       </div>
