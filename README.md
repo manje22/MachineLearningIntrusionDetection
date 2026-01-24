@@ -47,7 +47,7 @@ python -m venv venv
 source venv\Scripts\activate ##For windows
 pip install -r requirements.txt
 uvicorn api.main:app --reload
-
+```
 
 ---
 
